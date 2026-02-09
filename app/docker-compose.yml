@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      # ON MET TES VRAIES INFOS ICI
+      MYSQL_ROOT_PASSWORD: Maklyes20062105@!
+      MYSQL_DATABASE: tp_films
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+  api:
+    build: ./api
+    depends_on:
+      - db
+    environment:
+      # Python se connectera avec TES infos
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: Maklyes20062105@!
+      DB_NAME: tp_films
+      JWT_SECRET_KEY: ma_cle_secrete_perso
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./api:/app
+    command: python app.py
+
+  web:
+    build: ./web
+    ports:
+      - "8080:80"
+
+volumes:
+  db_data:

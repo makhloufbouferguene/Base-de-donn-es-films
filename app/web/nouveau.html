@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter un Film</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        form { max-width: 400px; margin: 2rem auto; padding: 1rem; border: 1px solid #ccc; }
+        input { width: 100%; padding: 10px; margin: 10px 0; }
+        button { background: green; color: white; padding: 10px; border: none; width: 100%; cursor: pointer;}
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>🎬 Ajouter un film</h1>
+        <a href="index.html">Retour liste</a>
+    </nav>
+
+    <form id="addFilmForm">
+        <label>Titre du film :</label>
+        <input type="text" id="titre" placeholder="Ex: Avatar 2" required>
+        
+        <label>Année de sortie :</label>
+        <input type="number" id="annee" placeholder="Ex: 2022" required>
+
+        <button type="submit">Enregistrer le film</button>
+    </form>
+
+    <script>
+        document.getElementById('addFilmForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const titre = document.getElementById('titre').value;
+            const annee = document.getElementById('annee').value;
+
+            const response = await fetch('http://localhost:5000/api/films', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ titre, annee })
+            });
+
+            if (response.ok) {
+                alert("Film ajouté !");
+                window.location.href = "index.html"; // Retour à l'accueil
+            } else {
+                alert("Erreur lors de l'ajout");
+            }
+        });
+    </script>
+</body>
+</html>
